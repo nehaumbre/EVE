@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVE - Web Developer Playground</title>
+  <!-- Google Fonts: Outfit (modern sans) and Fira Code (monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-icon"></div>
+      <div class="logo-text">
+        <h1>EVE</h1>
+        <p>Interactive playground for APIs, JS Event propagation, CSS Specificity, and HTML A11y</p>
+      </div>
+    </div>
+    <div class="tab-switcher">
+      <button class="tab-btn active" data-tab="tab-sandbox">⚡ Try-It Sandbox</button>
+      <button class="tab-btn" data-tab="tab-events">🖱️ JS Event Model</button>
+      <button class="tab-btn" data-tab="tab-css">🎨 CSS Specificity</button>
+      <button class="tab-btn" data-tab="tab-a11y">♿ Semantic &amp; A11y</button>
+      <button class="tab-btn" data-tab="tab-loading">⏳ Script Loading</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- TAB 1: TRY-IT SPEC SANDBOX -->
+    <section class="tab-panel active" id="tab-sandbox">
+      <div class="sandbox-grid">
+        
+        <!-- Left: Contract Specs & Headers -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>API Contract Spec (OpenAPI)</h2>
+            <span class="badge badge-info">POST /api/v1/users</span>
+          </div>
+          <div class="panel-content scrollable">
+            <p class="section-desc">The OpenAPI contract specifies required request parameters and expected datatypes:</p>
+            <div class="code-container spec-box" style="height: 220px; margin-bottom: 1.5rem;">
+              <pre><code id="openapi-spec-view" class="language-yaml"></code></pre>
+            </div>
+
+            <div class="panel-subtitle">Request Headers</div>
+            <div class="headers-box">
+              <div class="header-row">
+                <span class="header-key">Content-Type:</span>
+                <span class="header-val">application/json</span>
+              </div>
+              <div class="header-row">
+                <span class="header-key">Authorization:</span>
+                <input type="text" id="req-header-auth" class="header-input" value="Bearer mock-token-123">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Request Builder & Response Visualizer -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Interactive Request Sandbox</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <p class="section-desc">Choose a simulation mode below to auto-fill inputs, then click the test button:</p>
+            
+            <div class="mode-toggles">
+              <button class="mode-btn active" data-mode="success">Success (201)</button>
+              <button class="mode-btn" data-mode="bad_req">Bad Input (400)</button>
+              <button class="mode-btn" data-mode="unauthorized">No Token (401)</button>
+              <button class="mode-btn" data-mode="forbidden">Forbidden (403)</button>
+              <button class="mode-btn" data-mode="not_found">Not Found (404)</button>
+              <button class="mode-btn" data-mode="rate_limit">Rate Limit (429)</button>
+              <button class="mode-btn" data-mode="server_err">Server Error (500)</button>
+            </div>
+
+            <div class="sandbox-inputs">
+              <div class="input-group">
+                <label for="input-username">Username</label>
+                <input type="text" id="input-username" class="form-input" value="alex_code">
+              </div>
+              <div class="input-group">
+                <label for="input-email">Email Address</label>
+                <input type="text" id="input-email" class="form-input" value="alex@school.edu">
+              </div>
+            </div>
+
+            <button id="btn-test-api" class="btn btn-primary btn-large">
+              ⚡ Click Me: Test API Endpoint
+            </button>
+
+            <!-- Server Response Panel -->
+            <div class="response-panel" id="response-panel-box">
+              <div class="response-header">
+                <div class="response-title">HTTP SERVER RESPONSE</div>
+                <span id="response-status-badge" class="status-badge status-200">201 Created</span>
+              </div>
+              <div class="code-container" style="flex: 1; height: 160px; border-top-left-radius: 0; border-top-right-radius: 0;">
+                <pre><code id="response-payload-view" class="language-json">{}</code></pre>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: JS EVENT MODEL DEMO -->
+    <section class="tab-panel" id="tab-events">
+      <div class="sandbox-grid">
+        
+        <!-- Left: Event Arena & Controls -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Event Propagation Arena</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <p class="section-desc">DOM events traverse the tree in two directions. Configure propagation below, then click the Child button to trace the path:</p>
+            
+            <div class="mode-toggles" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 1.25rem;">
+              <button class="event-mode-btn active" data-event-mode="bubble">Event Bubbling (Default)</button>
+              <button class="event-mode-btn" data-event-mode="capture">Event Capturing</button>
+            </div>
+
+            <div class="checkbox-group" style="display: flex; align-items: center; gap: 0.55rem; margin-bottom: 1.5rem;">
+              <input type="checkbox" id="check-stop-prop" style="cursor: pointer; width: 16px; height: 16px;">
+              <label for="check-stop-prop" style="font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-muted);">Call event.stopPropagation() at Parent</label>
+            </div>
+
+            <!-- Nested Boxes Area -->
+            <div class="event-arena">
+              <div id="box-grandparent" class="event-box" data-label="Grandparent HTML Element (div)">
+                <div id="box-parent" class="event-box" data-label="Parent HTML Element (div)">
+                  <button id="btn-child-click" class="btn btn-primary">
+                    👶 Child Button (Click Me!)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-clear-event-logs" class="btn btn-secondary" style="justify-content: center; width: 100%;">
+              🗑️ Clear Console Logs
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Event Explorer & Terminal -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Event Model Inspector</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <div class="explainer-box" style="background-color: #f1f5f9; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; border: 1px solid var(--border-color);">
+              <h3 id="event-mode-title" style="font-size: 0.82rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.35rem;">Event Bubbling (Target ➡️ Window)</h3>
+              <p id="event-mode-desc" style="font-size: 0.72rem; line-height: 1.45; color: var(--text-muted);">Events travel from the innermost target element outwards through parent containers up to the root window (Bubble Phase). This is the default browser event behavior.</p>
+            </div>
+
+            <!-- Sub Tab Switcher -->
+            <div class="sub-tab-header">
+              <button class="sub-tab-btn active" data-sub-tab="sub-tab-code">💻 Code &amp; Metaphor</button>
+              <button class="sub-tab-btn" data-sub-tab="sub-tab-console">📺 Live Console Logs</button>
+            </div>
+
+            <!-- Sub Tab 1: Code & Metaphor -->
+            <div id="sub-tab-code" class="sub-tab-content active">
+              <div class="panel-subtitle">Active JavaScript Event Listeners</div>
+              <div class="code-container" style="height: 180px; margin-bottom: 1.25rem;">
+                <pre><code id="event-code-preview" class="language-js"></code></pre>
+              </div>
+
+              <div class="analogy-box" style="background-color: #f8fafc; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); border: 1px dashed var(--border-color); margin-bottom: 0.5rem;">
+                <h4 style="font-size: 0.76rem; font-weight: 700; color: var(--color-success); margin-bottom: 0.25rem;">💡 Real-World Metaphor:</h4>
+                <p id="event-metaphor-text" style="font-size: 0.7rem; line-height: 1.45; color: var(--text-muted);"></p>
+              </div>
+            </div>
+
+            <!-- Sub Tab 2: Console Logs -->
+            <div id="sub-tab-console" class="sub-tab-content">
+              <div class="panel-subtitle">Propagation Trace Output</div>
+              <div class="code-container" style="flex: 1; height: 260px;">
+                <pre><code id="event-logs-view" class="language-json">[console] Console ready. Click Child element to observe propagation triggers...</code></pre>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 3: CSS SPECIFICITY PLAYGROUND -->
+    <section class="tab-panel" id="tab-css">
+      <div class="sandbox-grid">
+        
+        <!-- Left: Style Arena & Toggles -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>CSS Specificity Arena</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <p class="section-desc">Toggle the different stylesheet definitions below to observe specificity overrides and order-of-appearance ties:</p>
+            
+            <div class="css-toggles-list" style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.25rem;">
+              
+              <!-- Rule A -->
+              <div class="css-toggle-row" style="display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-input); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" id="check-css-a" checked style="cursor: pointer; width: 16px; height: 16px;">
+                  <label for="check-css-a" style="font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--text-main);">Rule A: Element Tag Selector (styles.css)</label>
+                </div>
+                <span class="badge badge-info" style="font-size: 0.6rem; font-family: var(--font-mono);">h3</span>
+              </div>
+
+              <!-- Rule B -->
+              <div class="css-toggle-row" style="display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-input); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" id="check-css-b" style="cursor: pointer; width: 16px; height: 16px;">
+                  <label for="check-css-b" style="font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--text-main);">Rule B: Class Selector (styles.css: line 120)</label>
+                </div>
+                <span class="badge badge-success" style="font-size: 0.6rem; font-family: var(--font-mono); font-weight: 600;">.css-title</span>
+              </div>
+
+              <!-- Rule C -->
+              <div class="css-toggle-row" style="display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-input); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" id="check-css-c" style="cursor: pointer; width: 16px; height: 16px;">
+                  <label for="check-css-c" style="font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--text-main);">Rule C: Class Selector (styles.css: line 140 - LATER)</label>
+                </div>
+                <span class="badge badge-success" style="font-size: 0.6rem; font-family: var(--font-mono); font-weight: 600;">.css-target-text</span>
+              </div>
+
+              <!-- Rule D -->
+              <div class="css-toggle-row" style="display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-input); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" id="check-css-d" style="cursor: pointer; width: 16px; height: 16px;">
+                  <label for="check-css-d" style="font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--text-main);">Rule D: ID Selector (styles.css)</label>
+                </div>
+                <span class="badge badge-primary" style="font-size: 0.6rem; font-family: var(--font-mono); font-weight: 600;">#css-target-text</span>
+              </div>
+
+              <!-- Rule E -->
+              <div class="css-toggle-row" style="display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-input); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" id="check-css-e" style="cursor: pointer; width: 16px; height: 16px;">
+                  <label for="check-css-e" style="font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--text-main);">Rule E: Inline style="" Attribute (Element tag)</label>
+                </div>
+                <span class="badge badge-warning" style="font-size: 0.6rem; font-family: var(--font-mono); font-weight: 600;">style="color: ..."</span>
+              </div>
+
+              <!-- Rule F -->
+              <div class="css-toggle-row" style="display: flex; align-items: center; justify-content: space-between; background-color: var(--bg-input); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" id="check-css-f" style="cursor: pointer; width: 16px; height: 16px;">
+                  <label for="check-css-f" style="font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--color-danger);">Rule F: !important Override Directive</label>
+                </div>
+                <span class="badge badge-danger" style="font-size: 0.6rem; font-family: var(--font-mono); font-weight: 600;">color: ... !important;</span>
+              </div>
+
+            </div>
+
+            <div class="panel-subtitle">Target HTML Element View</div>
+            <!-- Interactive Target Arena Frame -->
+            <div class="css-arena-frame" style="display: flex; justify-content: center; align-items: center; padding: 2rem; background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-md);">
+              <div id="css-target-box" style="padding: 1.5rem 2.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); background-color: var(--bg-panel); transition: all var(--transition-normal); text-align: center;">
+                <h3 id="css-target-text" class="css-title css-target-text" style="font-family: var(--font-sans); font-size: 1.1rem; font-weight: 700; margin: 0; transition: all var(--transition-normal);">🎯 Stylable Heading</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Specificity Score & DevTools Inspector -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Specificity Scoreboard &amp; Code Inspector</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <div class="panel-subtitle" style="margin-top: 0;">Specificity Score Vector</div>
+            
+            <!-- Specificity Scoreboard Grid -->
+            <div class="specificity-scoreboard" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-bottom: 1.25rem;">
+              <div class="spec-score-card" style="background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.4rem; text-align: center;">
+                <div style="font-size: 0.55rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">!important</div>
+                <div id="score-val-important" style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--text-main);">0</div>
+              </div>
+              <div class="spec-score-card" style="background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.4rem; text-align: center;">
+                <div style="font-size: 0.55rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Inline</div>
+                <div id="score-val-inline" style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--text-main);">0</div>
+              </div>
+              <div class="spec-score-card" style="background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.4rem; text-align: center;">
+                <div style="font-size: 0.55rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">ID</div>
+                <div id="score-val-id" style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--text-main);">0</div>
+              </div>
+              <div class="spec-score-card" style="background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.4rem; text-align: center;">
+                <div style="font-size: 0.55rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Class</div>
+                <div id="score-val-class" style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--text-main);">0</div>
+              </div>
+              <div class="spec-score-card" style="background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.4rem; text-align: center;">
+                <div style="font-size: 0.55rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Element</div>
+                <div id="score-val-element" style="font-family: var(--font-mono); font-size: 1.1rem; font-weight: 700; color: var(--text-main);">0</div>
+              </div>
+            </div>
+
+            <!-- Explainer alert box -->
+            <div id="specificity-explainer-alert" class="explainer-box" style="background-color: #f1f5f9; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+              <h3 id="winning-rule-title" style="font-size: 0.82rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.25rem;">No Rules Checked</h3>
+              <p id="winning-rule-desc" style="font-size: 0.72rem; line-height: 1.45; color: var(--text-muted); margin: 0;">Heading inherits default browser styles.</p>
+            </div>
+
+            <div class="panel-subtitle">Chrome DevTools-Style CSS Rules</div>
+            <!-- DevTools Rules Panel -->
+            <div class="code-container" style="flex: 1; min-height: 220px; background-color: #f8fafc; border: 1px solid var(--border-color); padding: 1rem; overflow-y: auto;">
+              <div id="css-inspector-rules-view" style="font-family: var(--font-mono); font-size: 0.74rem; line-height: 1.5; color: var(--text-main);">
+                <!-- Dynamically populated in app.js -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 4: SEMANTIC HTML & ACCESSIBILITY -->
+    <section class="tab-panel" id="tab-a11y">
+      <div class="sandbox-grid">
+        
+        <!-- Left: Interactive Components & Screen Reader Simulator -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Accessibility Sandbox</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <p class="section-desc">Select an accessibility scenario below to test semantic HTML vs non-semantic markup:</p>
+            
+            <div class="a11y-selector" style="margin-bottom: 1.25rem;">
+              <label for="a11y-scenario-select" style="font-weight: 700; font-size: 0.8rem; display: block; margin-bottom: 0.4rem; color: var(--text-muted);">Select Scenario:</label>
+              <select id="a11y-scenario-select" class="custom-select" style="width: 100%; padding: 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background-color: var(--bg-panel); color: var(--text-main); font-weight: 600; cursor: pointer;">
+                <option value="button" selected>1. Interactive Element (Button vs Div)</option>
+                <option value="image">2. Image Descriptions (Alt Text vs File Name)</option>
+                <option value="heading">3. Document Outline (Header tag vs Styled Span)</option>
+              </select>
+            </div>
+
+            <!-- Side by Side Visual Previews -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+              
+              <!-- Bad Preview Card -->
+              <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.2rem; background-color: rgba(239, 68, 68, 0.02); text-align: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 160px;">
+                <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--color-danger); margin-bottom: 0.5rem;">❌ Non-Semantic / Bad</div>
+                <div id="a11y-preview-bad" style="flex: 1; display: flex; align-items: center; justify-content: center; width: 100%;">
+                  <!-- Dynamically populated in app.js -->
+                </div>
+              </div>
+
+              <!-- Good Preview Card -->
+              <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.2rem; background-color: rgba(16, 185, 129, 0.02); text-align: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; min-height: 160px;">
+                <div style="font-size: 0.6rem; font-weight: 700; text-transform: uppercase; color: var(--color-success); margin-bottom: 0.5rem;">✅ Semantic &amp; Accessible</div>
+                <div id="a11y-preview-good" style="flex: 1; display: flex; align-items: center; justify-content: center; width: 100%;">
+                  <!-- Dynamically populated in app.js -->
+                </div>
+              </div>
+
+            </div>
+
+            <button id="btn-sim-screen-reader" class="btn btn-primary" style="width: 100%; justify-content: center; height: 42px;">
+              🔊 Run Screen Reader Simulation
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Screen Reader & Code Inspector -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Screen Reader &amp; Code Inspector</h2>
+          </div>
+          <div class="panel-content scrollable">
+            
+            <div class="panel-subtitle" style="margin-top: 0;">Screen Reader Speech Output</div>
+            <!-- Speech Output Console -->
+            <div class="code-container" style="background-color: #040710; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; min-height: 90px; display: flex; flex-direction: column; justify-content: center;">
+              <p id="a11y-screen-reader-log" style="font-family: var(--font-mono); font-size: 0.74rem; color: #a5b4fc; margin: 0; line-height: 1.45;">[screen reader] Ready. Click the "Run Screen Reader Simulation" button to hear how visually impaired users experience these elements...</p>
+            </div>
+
+            <div class="panel-subtitle">Code Comparison</div>
+            
+            <!-- Code view box -->
+            <div class="code-container" style="flex: 1; min-height: 200px; background-color: #f8fafc; padding: 1rem; overflow-y: auto;">
+              <div id="a11y-code-view" style="font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.5; color: var(--text-main);">
+                <!-- Dynamically populated in app.js -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 5: SCRIPT LOADING STRATEGIES -->
+    <section class="tab-panel" id="tab-loading">
+      <div class="sandbox-grid">
+        
+        <!-- Left: Browser Loading timelines -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Browser Thread Timeline</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <p class="section-desc">Observe how the browser parses HTML while downloading and executing script files:</p>
+            
+            <!-- Timeline Arena wrapper -->
+            <div class="timeline-arena" style="position: relative; background-color: var(--bg-input); padding: 1.5rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 1.25rem;">
+              
+              <!-- Sweep Cursor -->
+              <div id="timeline-sweep-cursor" style="position: absolute; top: 0; bottom: 0; left: 0%; width: 2px; background-color: var(--color-danger); z-index: 5; box-shadow: 0 0 8px rgba(239, 68, 68, 0.8); display: none;"></div>
+
+              <!-- Track 1: Normal -->
+              <div id="timeline-track-normal" class="timeline-track" style="margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">
+                  <span>Normal Script &lt;script&gt;</span>
+                  <span id="status-track-normal" style="font-weight: 600; color: var(--text-muted);">Idle</span>
+                </div>
+                <div class="track-bar" style="height: 18px; background-color: #cbd5e1; border-radius: 4px; position: relative; overflow: hidden; border: 1px solid var(--border-color);">
+                  <div class="track-segment segment-html" style="position: absolute; top: 0; bottom: 0; left: 0%; width: 25%; background-color: var(--color-success); opacity: 0.85;"></div>
+                  <div class="track-segment segment-dl" style="position: absolute; top: 0; bottom: 0; left: 25%; width: 30%; background-color: var(--color-primary-alt); opacity: 0.85;"></div>
+                  <div class="track-segment segment-exec" style="position: absolute; top: 0; bottom: 0; left: 55%; width: 20%; background-color: var(--color-danger); opacity: 0.85;"></div>
+                  <div class="track-segment segment-html" style="position: absolute; top: 0; bottom: 0; left: 75%; width: 25%; background-color: var(--color-success); opacity: 0.85;"></div>
+                </div>
+              </div>
+
+              <!-- Track 2: Async -->
+              <div id="timeline-track-async" class="timeline-track" style="margin-bottom: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">
+                  <span>Async Script &lt;script async&gt;</span>
+                  <span id="status-track-async" style="font-weight: 600; color: var(--text-muted);">Idle</span>
+                </div>
+                <!-- Dual bar for concurrent parsing and downloading -->
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <!-- Parsing Bar -->
+                  <div class="track-bar" style="height: 12px; background-color: #cbd5e1; border-radius: 3px; position: relative; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div class="track-segment segment-html" style="position: absolute; top: 0; bottom: 0; left: 0%; width: 50%; background-color: var(--color-success); opacity: 0.85;"></div>
+                    <!-- Empty parse blocked slot -->
+                    <div class="track-segment segment-exec" style="position: absolute; top: 0; bottom: 0; left: 50%; width: 20%; background-color: var(--color-danger); opacity: 0.85;"></div>
+                    <div class="track-segment segment-html" style="position: absolute; top: 0; bottom: 0; left: 70%; width: 30%; background-color: var(--color-success); opacity: 0.85;"></div>
+                  </div>
+                  <!-- Downloading Bar -->
+                  <div class="track-bar" style="height: 6px; background-color: #f1f5f9; border-radius: 2px; position: relative; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div class="track-segment segment-dl" style="position: absolute; top: 0; bottom: 0; left: 15%; width: 35%; background-color: var(--color-primary-alt); opacity: 0.85;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Track 3: Defer -->
+              <div id="timeline-track-defer" class="timeline-track" style="margin-bottom: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">
+                  <span>Defer Script &lt;script defer&gt;</span>
+                  <span id="status-track-defer" style="font-weight: 600; color: var(--text-muted);">Idle</span>
+                </div>
+                <!-- Dual bar for concurrent parsing and downloading -->
+                <div style="display: flex; flex-direction: column; gap: 2px;">
+                  <!-- Parsing Bar -->
+                  <div class="track-bar" style="height: 12px; background-color: #cbd5e1; border-radius: 3px; position: relative; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div class="track-segment segment-html" style="position: absolute; top: 0; bottom: 0; left: 0%; width: 80%; background-color: var(--color-success); opacity: 0.85;"></div>
+                    <div class="track-segment segment-exec" style="position: absolute; top: 0; bottom: 0; left: 80%; width: 20%; background-color: var(--color-danger); opacity: 0.85;"></div>
+                  </div>
+                  <!-- Downloading Bar -->
+                  <div class="track-bar" style="height: 6px; background-color: #f1f5f9; border-radius: 2px; position: relative; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div class="track-segment segment-dl" style="position: absolute; top: 0; bottom: 0; left: 15%; width: 40%; background-color: var(--color-primary-alt); opacity: 0.85;"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Legend -->
+            <div style="display: flex; gap: 1rem; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+              <div style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.65rem; font-weight: 700; color: var(--text-muted);">
+                <span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background-color: var(--color-success);"></span> HTML Parsing
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.65rem; font-weight: 700; color: var(--text-muted);">
+                <span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background-color: var(--color-primary-alt);"></span> Script Downloading
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.65rem; font-weight: 700; color: var(--text-muted);">
+                <span style="display: inline-block; width: 10px; height: 10px; border-radius: 2px; background-color: var(--color-danger);"></span> Script Executing
+              </div>
+            </div>
+
+            <button id="btn-play-loading" class="btn btn-primary" style="width: 100%; justify-content: center; height: 42px;">
+              ⚡ Play Browser Loading Animation
+            </button>
+
+            <!-- Speed controls -->
+            <div class="speed-controls">
+              <button class="speed-btn" data-speed="0.25">🐢 0.25x (Slower)</button>
+              <button class="speed-btn" data-speed="0.5">🚶 0.5x (Slow)</button>
+              <button class="speed-btn active" data-speed="1.0">⚡ 1x (Normal)</button>
+              <button class="speed-btn" data-speed="2.0">🚀 2x (Fast)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Loader explainer & logs -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Timeline Explainer &amp; Logs</h2>
+          </div>
+          <div class="panel-content scrollable">
+            <div class="a11y-selector" style="margin-bottom: 1.25rem;">
+              <label for="loading-strategy-select" style="font-weight: 700; font-size: 0.8rem; display: block; margin-bottom: 0.4rem; color: var(--text-muted);">Select Loading Strategy:</label>
+              <select id="loading-strategy-select" class="custom-select" style="width: 100%; padding: 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background-color: var(--bg-panel); color: var(--text-main); font-weight: 600; cursor: pointer;">
+                <option value="normal" selected>1. Normal &lt;script&gt; (Parser Blocking)</option>
+                <option value="async">2. Async &lt;script async&gt; (Concurrent Download, Immediate Block)</option>
+                <option value="defer">3. Defer &lt;script defer&gt; (Concurrent Download, Post-Parser Run)</option>
+              </select>
+            </div>
+
+            <!-- Strategy Detail Box -->
+            <div class="explainer-box" style="background-color: #f1f5f9; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; border: 1px solid var(--border-color);">
+              <h3 id="loader-strategy-title" style="font-size: 0.82rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.35rem;">Normal Script loading</h3>
+              <p id="loader-strategy-desc" style="font-size: 0.72rem; line-height: 1.45; color: var(--text-muted); margin-bottom: 0.75rem;">HTML parsing stops entirely while the script downloads and executes.</p>
+              <div class="code-container" style="height: 50px; background-color: #ffffff; border: 1px solid var(--border-color); display: flex; align-items: center; padding-left: 0.75rem;">
+                <pre><code id="loader-code-preview" class="language-html" style="font-size: 0.7rem; color: var(--text-main);"></code></pre>
+              </div>
+            </div>
+
+            <div class="panel-subtitle">Browser Engine Event Logs</div>
+            <!-- Log Console -->
+            <div class="code-container" style="flex: 1; min-height: 180px; background-color: #040710; padding: 1rem; overflow-y: auto;">
+              <pre><code id="loader-logs-view" class="language-json" style="color: #a5b4fc;">[browser] Engine ready. Click play button to observe loading timeline checkpoints...</code></pre>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>

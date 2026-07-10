@@ -1,0 +1,18 @@
+{
+  "name": "api-spec-and-lifecycle-visualizer",
+  "version": "1.0.0",
+  "description": "A simplified, clean, 2-tab API specification Try-It sandbox and lifecycle phases visualizer.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y serve -l 8080 .",
+    "dev": "npx -y serve -l 8080 ."
+  },
+  "keywords": [
+    "api",
+    "openapi",
+    "visualizer",
+    "education"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
